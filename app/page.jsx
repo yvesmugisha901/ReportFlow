@@ -1,5 +1,19 @@
 "use client";
 import Link from "next/link";
+import {
+  ClipboardList,
+  Clock,
+  CheckCircle2,
+  Building2,
+  CalendarDays,
+  Repeat,
+  Bell,
+  BarChart3,
+  Search,
+  Settings,
+  User,
+  Check,
+} from "lucide-react";
 
 export default function Homepage() {
   return (
@@ -85,17 +99,20 @@ export default function Homepage() {
               <div className="flex-1 p-5 bg-white">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                   {[
-                    { label: "Total Reports", value: "248", icon: "📋" },
-                    { label: "Pending Review", value: "17", icon: "⏳" },
-                    { label: "Approved", value: "198", icon: "✅" },
-                    { label: "Departments", value: "6", icon: "🏢" },
-                  ].map((s) => (
-                    <div key={s.label} className="bg-white border border-gray-100 rounded-xl p-4 shadow-sm">
-                      <div className="text-lg mb-1">{s.icon}</div>
-                      <div className="text-xl font-bold text-gray-900">{s.value}</div>
-                      <div className="text-[10px] text-gray-400 mt-0.5 font-medium">{s.label}</div>
-                    </div>
-                  ))}
+                    { label: "Total Reports", value: "248", icon: ClipboardList, color: "text-indigo-600" },
+                    { label: "Pending Review", value: "17", icon: Clock, color: "text-amber-500" },
+                    { label: "Approved", value: "198", icon: CheckCircle2, color: "text-emerald-500" },
+                    { label: "Departments", value: "6", icon: Building2, color: "text-sky-500" },
+                  ].map((s) => {
+                    const Icon = s.icon;
+                    return (
+                      <div key={s.label} className="bg-white border border-gray-100 rounded-xl p-4 shadow-sm">
+                        <Icon className={`w-5 h-5 mb-2 ${s.color}`} strokeWidth={2} />
+                        <div className="text-xl font-bold text-gray-900">{s.value}</div>
+                        <div className="text-[10px] text-gray-400 mt-0.5 font-medium">{s.label}</div>
+                      </div>
+                    );
+                  })}
                 </div>
                 <div className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm">
                   <div className="px-4 py-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
@@ -130,19 +147,24 @@ export default function Homepage() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { icon: "🗓️", title: "Scheduled Reporting", desc: "Admins define frequencies — monthly, bi-weekly — and timelines auto-generate for each team and department." },
-            { icon: "🔁", title: "Two-Stage Approval", desc: "Department Reviewer then COO/Final Approver. Approve, reject, or request changes at each stage." },
-            { icon: "🔔", title: "Smart Notifications", desc: "In-app and email alerts triggered when reports are requested, submitted, reviewed, or approved." },
-            { icon: "📊", title: "Role Dashboards", desc: "Tailored views for Admin, Employee, Reviewer, and Approver. Each role sees exactly what they need." },
-            { icon: "🔍", title: "Search & Filtering", desc: "Filter reports by department, team, date, report type, and status in seconds." },
-            { icon: "🏢", title: "Org Management", desc: "Create departments, build teams inside them, register employees and manage their assignments." },
-          ].map((f) => (
-            <div key={f.title} className="bg-white hover:bg-gray-50 border border-gray-200 hover:border-indigo-200 rounded-2xl p-6 transition-all shadow-sm hover:shadow-md">
-              <div className="text-2xl mb-4">{f.icon}</div>
-              <h3 className="font-semibold text-sm text-gray-900 mb-2">{f.title}</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">{f.desc}</p>
-            </div>
-          ))}
+            { icon: CalendarDays, title: "Scheduled Reporting", desc: "Admins define frequencies — monthly, bi-weekly — and timelines auto-generate for each team and department." },
+            { icon: Repeat, title: "Two-Stage Approval", desc: "Department Reviewer then COO/Final Approver. Approve, reject, or request changes at each stage." },
+            { icon: Bell, title: "Smart Notifications", desc: "In-app and email alerts triggered when reports are requested, submitted, reviewed, or approved." },
+            { icon: BarChart3, title: "Role Dashboards", desc: "Tailored views for Admin, Employee, Reviewer, and Approver. Each role sees exactly what they need." },
+            { icon: Search, title: "Search & Filtering", desc: "Filter reports by department, team, date, report type, and status in seconds." },
+            { icon: Building2, title: "Org Management", desc: "Create departments, build teams inside them, register employees and manage their assignments." },
+          ].map((f) => {
+            const Icon = f.icon;
+            return (
+              <div key={f.title} className="bg-white hover:bg-gray-50 border border-gray-200 hover:border-indigo-200 rounded-2xl p-6 transition-all shadow-sm hover:shadow-md">
+                <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5" strokeWidth={2} />
+                </div>
+                <h3 className="font-semibold text-sm text-gray-900 mb-2">{f.title}</h3>
+                <p className="text-xs text-gray-500 leading-relaxed">{f.desc}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -183,23 +205,29 @@ export default function Homepage() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
           {[
-            { icon: "⚙️", role: "Admin", bg: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-700", check: "text-indigo-500", perms: ["Create departments & teams", "Register employees", "Define report schedules", "Full system access"] },
-            { icon: "👤", role: "Employee", bg: "bg-sky-50", border: "border-sky-200", text: "text-sky-700", check: "text-sky-500", perms: ["Submit scheduled reports", "Upload files or forms", "Track submission status", "Receive notifications"] },
-            { icon: "🔍", role: "Dept. Reviewer", bg: "bg-violet-50", border: "border-violet-200", text: "text-violet-700", check: "text-violet-500", perms: ["Review dept. submissions", "Approve / reject / revise", "See dept. progress", "Stage-1 sign-off"] },
-            { icon: "✅", role: "Final Approver", bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700", check: "text-emerald-500", perms: ["Final approval authority", "Cross-dept. visibility", "Compliance tracking", "Stage-2 sign-off"] },
-          ].map((r) => (
-            <div key={r.role} className={`bg-white border ${r.border} rounded-2xl p-5 shadow-sm hover:shadow-md transition-all`}>
-              <div className={`w-10 h-10 rounded-xl ${r.bg} flex items-center justify-center text-xl mb-3`}>{r.icon}</div>
-              <div className={`text-sm font-bold mb-3 ${r.text}`}>{r.role}</div>
-              <ul className="space-y-1.5">
-                {r.perms.map(p => (
-                  <li key={p} className="text-[11px] text-gray-500 flex items-start gap-2">
-                    <span className={`mt-0.5 font-bold ${r.check}`}>✓</span>{p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+            { icon: Settings, role: "Admin", bg: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-700", check: "text-indigo-500", perms: ["Create departments & teams", "Register employees", "Define report schedules", "Full system access"] },
+            { icon: User, role: "Employee", bg: "bg-sky-50", border: "border-sky-200", text: "text-sky-700", check: "text-sky-500", perms: ["Submit scheduled reports", "Upload files or forms", "Track submission status", "Receive notifications"] },
+            { icon: Search, role: "Dept. Reviewer", bg: "bg-violet-50", border: "border-violet-200", text: "text-violet-700", check: "text-violet-500", perms: ["Review dept. submissions", "Approve / reject / revise", "See dept. progress", "Stage-1 sign-off"] },
+            { icon: CheckCircle2, role: "Final Approver", bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700", check: "text-emerald-500", perms: ["Final approval authority", "Cross-dept. visibility", "Compliance tracking", "Stage-2 sign-off"] },
+          ].map((r) => {
+            const Icon = r.icon;
+            return (
+              <div key={r.role} className={`bg-white border ${r.border} rounded-2xl p-5 shadow-sm hover:shadow-md transition-all`}>
+                <div className={`w-10 h-10 rounded-xl ${r.bg} ${r.text} flex items-center justify-center mb-3`}>
+                  <Icon className="w-5 h-5" strokeWidth={2} />
+                </div>
+                <div className={`text-sm font-bold mb-3 ${r.text}`}>{r.role}</div>
+                <ul className="space-y-1.5">
+                  {r.perms.map((p) => (
+                    <li key={p} className="text-[11px] text-gray-500 flex items-start gap-2">
+                      <Check className={`w-3.5 h-3.5 mt-px flex-shrink-0 ${r.check}`} strokeWidth={3} />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </section>
 
