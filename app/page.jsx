@@ -235,7 +235,7 @@ export default function Homepage() {
       <section className="relative z-10 px-8 py-24 text-center">
         <div className="max-w-lg mx-auto bg-gradient-to-br from-indigo-600 to-violet-600 rounded-3xl p-14 shadow-2xl shadow-indigo-200">
           <h2 className="text-3xl font-bold mb-3 text-white">Ready to get started?</h2>
-          <p className="text-indigo-200 text-sm mb-8">Create your account and manage reports with structure.</p>
+          <p className="text-indigo-200 text-sm mb-8">Create your account and manage reports with ease.</p>
           <Link href="/auth/register" className="inline-flex items-center gap-2 px-7 py-3.5 bg-white hover:bg-gray-50 text-indigo-600 text-sm font-bold rounded-xl transition-all shadow-lg hover:-translate-y-0.5">
             Create your account →
           </Link>
